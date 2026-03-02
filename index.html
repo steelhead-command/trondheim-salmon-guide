@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trondheim Salmon Rivers — Visitor's Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+  @page {
+    size: A4;
+    margin: 18mm 16mm 20mm 16mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      color: #94a3b8;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-center { content: none; }
+  }
+
+  :root {
+    --navy: #0f172a;
+    --slate: #334155;
+    --muted: #64748b;
+    --light: #f1f5f9;
+    --accent: #0369a1;
+    --accent-light: #e0f2fe;
+    --green: #15803d;
+    --green-light: #dcfce7;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    page-break-after: always;
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(160deg, #0c2d48 0%, #145374 35%, #1a6d8a 60%, #2e8b8b 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: -60px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .cover-icon {
+    font-size: 48pt;
+    margin-bottom: 16px;
+    opacity: 0.9;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .cover h2 {
+    font-size: 13pt;
+    font-weight: 400;
+    opacity: 0.8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: rgba(255,255,255,0.4);
+    margin: 0 auto 28px;
+  }
+
+  .cover-rivers {
+    font-size: 10pt;
+    font-weight: 500;
+    opacity: 0.75;
+    line-height: 2;
+  }
+
+  .cover-footer {
+    position: absolute;
+    bottom: 28mm;
+    font-size: 8.5pt;
+    opacity: 0.5;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTION PAGES ── */
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18pt;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 4px 0;
+    padding-bottom: 8px;
+    border-bottom: 2.5px solid var(--accent);
+    page-break-after: avoid;
+  }
+
+  h2.section-title + .section-subtitle {
+    font-size: 9pt;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 16px 0 6px;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 10px 0 4px;
+    page-break-after: avoid;
+  }
+
+  p { margin-bottom: 7px; }
+
+  /* ── TABLES ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 8.5pt;
+  }
+
+  thead th {
+    background: var(--navy);
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 8px;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tbody td {
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) { background: var(--light); }
+  tbody tr:hover { background: var(--accent-light); }
+
+  /* ── INFO BOXES ── */
+  .box {
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+
+  .box-blue { background: var(--accent-light); border-left: 4px solid var(--accent); }
+  .box-green { background: var(--green-light); border-left: 4px solid var(--green); }
+  .box-amber { background: var(--amber-light); border-left: 4px solid var(--amber); }
+  .box-red { background: var(--red-light); border-left: 4px solid var(--red); }
+
+  .box-title {
+    font-weight: 700;
+    font-size: 9pt;
+    margin-bottom: 3px;
+  }
+
+  .box-blue .box-title { color: var(--accent); }
+  .box-green .box-title { color: var(--green); }
+  .box-amber .box-title { color: var(--amber); }
+  .box-red .box-title { color: var(--red); }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    margin: 8px 0;
+    padding: 0;
+  }
+
+  .checklist li {
+    padding: 4px 0 4px 22px;
+    position: relative;
+    page-break-inside: avoid;
+  }
+
+  .checklist li::before {
+    content: '☐';
+    position: absolute;
+    left: 0;
+    font-size: 12pt;
+    color: var(--accent);
+    top: 1px;
+  }
+
+  /* ── RIVER CARDS ── */
+  .river-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+    background: white;
+  }
+
+  .river-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+
+  .river-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14pt;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .river-meta {
+    font-size: 8pt;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .river-badges {
+    display: flex;
+    gap: 6px;
+    margin: 6px 0;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 7.5pt;
+    font-weight: 600;
+  }
+
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-blue { background: var(--accent-light); color: var(--accent); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+
+  .two-col {
+    display: flex;
+    gap: 16px;
+  }
+
+  .two-col > div { flex: 1; }
+
+  .label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  /* ── LINKS ── */
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ── UTILITIES ── */
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+  .small { font-size: 8pt; color: var(--muted); }
+  .bold { font-weight: 700; }
+  .mt { margin-top: 12px; }
+  .mb { margin-bottom: 12px; }
+
+  /* ── TOC ── */
+  .toc {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+
+  .toc li {
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--border);
+    font-size: 10pt;
+  }
+
+  .toc li span {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .toc li .toc-num {
+    display: inline-block;
+    width: 28px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── CAMPING ICON GRID ── */
+  .rule-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .rule-item {
+    flex: 1 1 46%;
+    background: var(--light);
+    border-radius: 6px;
+    padding: 8px 10px;
+    page-break-inside: avoid;
+  }
+
+  .rule-item .rule-label {
+    font-weight: 700;
+    font-size: 8.5pt;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .rule-item .rule-text {
+    font-size: 8pt;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════ COVER ════════════════════════ -->
+<div class="cover">
+  <div class="cover-icon">🐟</div>
+  <h1>Salmon Rivers<br>Near Trondheim</h1>
+  <h2>A Visitor's Complete Guide</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-rivers">
+    Nidelva &bull; Stjordalselva &bull; Gaula &bull; Orkla<br>
+    Verdalselva &bull; Namsen &bull; Surna
+  </div>
+  <div class="cover-footer">CENTRAL NORWAY &bull; 2026 SEASON</div>
+</div>
+
+<!-- ════════════════════════ TABLE OF CONTENTS ════════════════════════ -->
+<h2 class="section-title">Contents</h2>
+<ul class="toc">
+  <li><span class="toc-num">1</span> <span>Licences &amp; Requirements for Foreign Visitors</span></li>
+  <li><span class="toc-num">2</span> <span>Understanding the Beat System</span> — how access works (no free public water)</li>
+  <li><span class="toc-num">3</span> <span>Gear Disinfection &amp; Equipment Rules</span></li>
+  <li><span class="toc-num">4</span> <span>River-by-River Guide</span> — beats, access, costs</li>
+  <li><span class="toc-num">5</span> <span>River Comparison Table</span></li>
+  <li><span class="toc-num">6</span> <span>Wilderness, Forests &amp; Sea Trout Tributaries</span></li>
+  <li><span class="toc-num">7</span> <span>Camping &amp; Wild Camping Rules</span></li>
+  <li><span class="toc-num">8</span> <span>Campsites Near Each River</span></li>
+  <li><span class="toc-num">9</span> <span>Quick-Start Checklist</span></li>
+  <li><span class="toc-num">10</span> <span>Key Websites &amp; Resources</span></li>
+</ul>
+
+<div class="box box-blue">
+  <div class="box-title">How to Use This Guide</div>
+  Norwegian salmon regulations change annually (published each April/May). This guide covers general rules and 2025/2026 expectations. Always verify current-year regulations at <strong>miljodirektoratet.no</strong> and the specific river's website before your trip.
+</div>
+
+<!-- ════════════════════════ 1. LICENCES ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">1. Licences &amp; Requirements</h2>
+<p class="section-subtitle">What foreign visitors (non-residents) need to fish salmon in Norway</p>
+
+<div class="box box-green">
+  <div class="box-title">Good News</div>
+  Norway does <strong>not</strong> discriminate between residents and non-residents. There are no extra permits for foreigners. The same rules apply to everyone regardless of nationality or visa status.
+</div>
+
+<h3>Three Things You Need</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:30%">Requirement</th>
+      <th>Details</th>
+      <th style="width:18%">Cost (2025)</th>
+      <th style="width:20%">Where to Buy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bold">1. National Fishing Fee<br>(Fiskeravgift)</td>
+      <td>Mandatory for all salmon, sea trout &amp; Arctic char fishing. Valid for the calendar year. Must carry proof.</td>
+      <td>NOK 329 (salmon only)<br>NOK 439 (all species)</td>
+      <td>fiskeravgift.miljodirektoratet.no</td>
+    </tr>
+    <tr>
+      <td class="bold">2. River Card<br>(Elvekort)</td>
+      <td>Annual registration card for the specific river. Includes disinfection on some rivers. Required before buying any beat permit.</td>
+      <td>NOK 100–200<br>(free for under-18s on some rivers)</td>
+      <td>elveguiden.no</td>
+    </tr>
+    <tr>
+      <td class="bold">3. Beat Permit<br>(Fiskekort / Vald)</td>
+      <td>Permission to fish a specific stretch of river. Each beat is managed by local landowners or associations. Day, 3-day, or weekly options.</td>
+      <td>NOK 150–2,200+/day<br>(varies hugely by river &amp; beat)</td>
+      <td>elveguiden.no<br>scanatura.no<br>inatur.no<br>or direct from beat owner</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Catch Rules (General Patterns)</h3>
+<div class="two-col">
+  <div>
+    <h4>Quotas &amp; Limits</h4>
+    <p><strong>Daily bag limit:</strong> Typically 1–3 salmon per day</p>
+    <p><strong>Season quota:</strong> Often 5–10 fish total per angler</p>
+    <p><strong>Mandatory C&amp;R:</strong> Increasingly required for female salmon and fish above certain sizes (e.g. >7 kg or >80 cm)</p>
+    <p><strong>Mid-season review:</strong> Some rivers tighten rules mid-season if runs are poor — can shift to full catch-and-release</p>
+  </div>
+  <div>
+    <h4>Reporting</h4>
+    <p><strong>All catches</strong> (kept and released) must be reported — usually via the fishing card system, an app, or at check-in stations on the river.</p>
+    <p>Failure to report can result in loss of fishing privileges.</p>
+  </div>
+</div>
+
+<!-- ════════════════════════ 2. BEAT SYSTEM ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">2. Understanding the Beat System</h2>
+<p class="section-subtitle">How river access works in Norway — and why there is no free public water</p>
+
+<div class="box box-amber">
+  <div class="box-title">Key Difference from the US/UK</div>
+  In Norway, <strong>every metre</strong> of salmon river is privately owned by riparian landowners. There is no equivalent of US public water (BLM land, national forest, navigable waters). You <strong>always</strong> need a beat permit (fiskekort) to fish — the national licence alone gives you nothing.
+</div>
+
+<h3>What Is a Beat (Vald)?</h3>
+<p>A <strong>beat (vald)</strong> is a section of river where one or more landowners hold the fishing rights. These rights are attached to land ownership along the riverbank. The entire river — from source to mouth — is divided into beats with no gaps. There are no "unmanaged" or "beatless" stretches.</p>
+
+<p>Norway's <strong>allemannsretten</strong> (right to roam) lets you <strong>walk</strong> freely along any river, but it explicitly <strong>does not</strong> include the right to fish for salmon, sea trout, or Arctic char. These species are legally the property of the riparian landowner.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:20%"></th><th>United States</th><th>Norway</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="bold">Public water exists?</td><td>Yes — state/federal land, navigable rivers</td><td>No — all salmon water is privately owned</td></tr>
+    <tr><td class="bold">State licence enough?</td><td>Often yes, on public water</td><td>Never — fiskeravgift alone gives you nothing</td></tr>
+    <tr><td class="bold">Can you wade freely?</td><td>On public stretches, yes</td><td>You can wade, but not fish without a fiskekort</td></tr>
+    <tr><td class="bold">Who owns the fish?</td><td>State / public trust resource</td><td>Riparian landowner</td></tr>
+  </tbody>
+</table>
+
+<h3>Two Types of Beat Access</h3>
+<p>Not all beats work the same way. The key distinction:</p>
+
+<table>
+  <thead>
+    <tr><th style="width:28%">Type</th><th>How It Works</th><th>Examples</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bold" style="color:var(--green);">Open-Access Beats</td>
+      <td>Buy a day card and show up. No booking, no rod limit, available to anyone. Like buying a park entry ticket.</td>
+      <td>Nidelva Vald 13, Stjørdal JFF, Gaula (Melhus JFF, Støren JFF), Verdalselva VJFF (26 zones), Orkla JFF zones, Namsen (Nedre Namsen, Seter-Namsen), Surna (Skei, Krangnes/Sogge)</td>
+    </tr>
+    <tr>
+      <td class="bold" style="color:var(--amber);">Reserved / Limited Beats</td>
+      <td>Fixed number of rods per day or week. Must book in advance. Popular dates sell out months ahead.</td>
+      <td>Most premium Gaula/Namsen/Orkla beats, Austnes (Verdalselva), Nidelva lottery beats</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Season Passes — Best Value for Multi-Day Fishing</h3>
+<p>If you plan to fish more than a handful of days, a <strong>season pass</strong> (sesongkort) saves significantly over daily cards. All seven rivers have at least one open-access beat where you can buy a season card and fish any day without lottery or advance booking.</p>
+
+<table>
+  <thead>
+    <tr><th>River / Beat</th><th>Season Pass</th><th>Day Card</th><th>Break-Even</th><th>Where to Buy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="bold" style="color:var(--green);">Nidelva — Vald 13 "Bykortet"</td><td>NOK 1,500</td><td>NOK 150</td><td>10 days</td><td><a href="https://www.inatur.no/laksefiske/51039384e4b004f5b8b0ff21">inatur.no</a></td></tr>
+    <tr><td class="bold" style="color:var(--green);">Namsen — Nedre Namsen</td><td>NOK 500</td><td>NOK 200</td><td>3 days</td><td><a href="https://www.inatur.no/laksefiske/53983d8ae4b067e5bd9072c5">inatur.no</a></td></tr>
+    <tr><td class="bold">Namsen — Seter-Namsen</td><td>NOK 1,200</td><td>NOK 250</td><td>5 days</td><td><a href="https://www.inatur.no/laksefiske/53984826e4b06c3427961c98">inatur.no</a></td></tr>
+    <tr><td class="bold">Gaula — Melhus JFF Lena</td><td>NOK 2,700*</td><td>NOK 400</td><td>7 days</td><td>Vipps #518979</td></tr>
+    <tr><td class="bold">Gaula — Melhus JFF Prestgarden-Bagøya</td><td>NOK 3,000*</td><td>NOK 425</td><td>7 days</td><td>Vipps #518979</td></tr>
+    <tr><td class="bold">Verdalselva — VJFF (26 zones)</td><td>NOK 3,000*</td><td>NOK 450</td><td>7 days</td><td><a href="https://www.inatur.no/laksefiske/50fc3719e4b0360f5f378aaf">inatur.no</a></td></tr>
+    <tr><td class="bold">Orkla — JFF zones (3/4, 5, etc.)</td><td>NOK 3,000*</td><td>NOK 350</td><td>9 days</td><td><a href="https://www.inatur.no">inatur.no</a></td></tr>
+    <tr><td class="bold">Orkla — JFF Sone 6 (Jordet)</td><td>NOK 4,500*</td><td>NOK 450</td><td>10 days</td><td><a href="https://www.inatur.no/laksefiske/5cf103d719c70c0003ee5c98">inatur.no</a></td></tr>
+    <tr><td class="bold">Gaula — Støren JFF + Sokna</td><td>NOK 5,500</td><td>NOK 450</td><td>12 days</td><td><a href="https://www.inatur.no/laksefiske/58c82a8fe4b08bd4fa3f60b6">inatur.no</a></td></tr>
+    <tr><td class="bold">Stjørdalselva — Stjørdal JFF</td><td>NOK 6,000†</td><td>~NOK 500–700</td><td>~10 days</td><td><a href="https://elveguiden.no/no/vald/stjordal-jff">elveguiden.no</a></td></tr>
+    <tr><td class="bold">Surna — Skei (Zone 04)</td><td>NOK 3,500</td><td>NOK 400</td><td>9 days</td><td><a href="https://elveguiden.no/no/vald/04-skeiomegn-fiskelag">elveguiden.no</a></td></tr>
+    <tr><td class="bold">Surna — Krangnes/Sogge (Zone 08)</td><td>NOK 3,900</td><td>NOK 450</td><td>9 days</td><td><a href="https://elveguiden.no/no/vald/08-krangnessogge">elveguiden.no</a></td></tr>
+  </tbody>
+</table>
+<p style="font-size:8.5pt; color:var(--muted); margin-top:4px;">
+  * Non-member price — NJFF members get NOK 500–1,000 off. † Only 250 cards; goes on sale May 15 at 14:00 and sells out fast. Prices are 2025/26; check sources for updates. All passes require the national fishing fee (NOK 347) plus the river card where applicable.
+</p>
+
+<div class="box box-green mt">
+  <div class="box-title">Best-Value Season Passes from Trondheim</div>
+  <strong>Top pick — Nidelva Vald 13 "Bykortet" (NOK 1,500):</strong> 5 min from city centre, no extras needed, breaks even in 10 days. Perfect "home water" for after-work sessions.<br>
+  <strong>Best bang-for-kroner — Verdalselva VJFF (NOK 3,000):</strong> 26 open-access zones across ~25 km for one pass — by far the most water per krone. Breaks even in 7 days. Add NOK 150 desinfiseringskort.<br>
+  <strong>Budget gem — Nedre Namsen (NOK 500):</strong> Cheapest season pass on any river. Breaks even in just 3 days. Near Namsos — a good add-on if you're already heading north.<br>
+  <strong>Big-river fishing — Gaula Melhus JFF Lena (NOK 2,700):</strong> Fish one of Norway's most famous rivers with a season card. Breaks even in 7 days. Add NOK 200 Gaulakortet.<br>
+  <strong>Power combo:</strong> Pair Nidelva Vald 13 + Verdalselva VJFF for a total of NOK 4,650 (incl. fees) — this gives you an urban "home river" plus 25 km of varied water, covering weekday evenings and full weekend trips.
+</div>
+
+<!-- ════════════════════════ 3. GEAR ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">3. Gear Disinfection &amp; Equipment</h2>
+<p class="section-subtitle">Critical requirements to prevent the spread of Gyrodactylus salaris</p>
+
+<div class="box box-red">
+  <div class="box-title">Mandatory Disinfection</div>
+  All fishing equipment used abroad or in other watercourses <strong>must be disinfected</strong> before use in any Norwegian river. This applies to rods, reels, lines, waders, boots, nets, and tackle. Failure to comply can result in <strong>fines and confiscation of equipment</strong>.
+</div>
+
+<h3>Disinfection Options</h3>
+<table>
+  <thead>
+    <tr><th>Method</th><th>How</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bold">Complete Drying</td>
+      <td>Dry all equipment for 48+ hours (some sources say 72 hrs)</td>
+      <td>Simplest method. Equipment must be bone-dry, including inside wading boots.</td>
+    </tr>
+    <tr>
+      <td class="bold">Chemical Disinfection</td>
+      <td>Use approved disinfection solution at a river station</td>
+      <td>Free stations available at most major rivers. Check river websites for locations.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Equipment Restrictions (Common Across Rivers)</h3>
+<div class="rule-grid">
+  <div class="rule-item">
+    <div class="rule-label">Fly Fishing Only</div>
+    <div class="rule-text">Required on most premium beats. Spinning allowed on some lower stretches only.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">Barbless Hooks</div>
+    <div class="rule-text">Increasingly mandatory. Crushed barbs also accepted. Becoming standard on all rivers.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">No Gaff</div>
+    <div class="rule-text">Generally prohibited. Use landing nets or tailing gloves.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">No Bait Fishing</div>
+    <div class="rule-text">Worm/bait fishing banned on most rivers for salmon. Some exceptions exist on lower stretches.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">Single Hooks</div>
+    <div class="rule-text">Some beats require single hooks only (no trebles). Check beat-specific rules.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">Felt Soles Discouraged</div>
+    <div class="rule-text">Hard to disinfect. Rubber-soled wading boots strongly recommended.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════ 4. RIVER GUIDE ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">4. River-by-River Guide</h2>
+<p class="section-subtitle">Beats, public access, costs, and tips for each river</p>
+
+<!-- NIDELVA -->
+<div class="river-card">
+  <div class="river-card-header">
+    <div class="river-name">Nidelva</div>
+    <div class="river-meta">In Trondheim city<br>Season: Jun 1 – Aug 31</div>
+  </div>
+  <div class="river-badges">
+    <span class="badge badge-green">Easiest Access</span>
+    <span class="badge badge-blue">Urban River</span>
+    <span class="badge badge-amber">Restricted (some beats lottery)</span>
+  </div>
+  <p>Only ~8 km of salmon water from Leirfoss to Trondheimsfjord. Managed by <a href="https://tofa.no/laksefiske/nidelva/">TOFA</a> (Trondheim og Omland Fiskeadministrasjon) with 15 beats. Known for large multi-sea-winter fish.</p>
+
+  <h4>Best Public Access</h4>
+  <p><strong><a href="https://tofa.no/laksefiske/vald-nidelva/vald-13-bykortet/">Vald 13 "Bykortet"</a></strong> — the easiest option for visitors. Central Trondheim, no lottery needed, open to all.</p>
+  <table>
+    <thead><tr><th>Permit</th><th>Cost</th><th>Where to Buy</th></tr></thead>
+    <tbody>
+      <tr><td>Day pass (adult)</td><td>NOK 150</td><td><a href="https://www.inatur.no/laksefiske/51039384e4b004f5b8b0ff21">inatur.no</a> or TOFA office (Leirfossveien 76)</td></tr>
+      <tr><td>Day pass (pensioner)</td><td>NOK 100</td><td><a href="https://www.inatur.no/laksefiske/51039384e4b004f5b8b0ff21">inatur.no</a></td></tr>
+      <tr><td>Season pass (adult)</td><td>NOK 1,500</td><td><a href="https://tofa.no/laksefiske/nidelva/fiskekort-nidelva/">tofa.no</a> / <a href="https://www.inatur.no/laksefiske/51039384e4b004f5b8b0ff21">inatur.no</a></td></tr>
+      <tr><td>Season pass (pensioner)</td><td>NOK 1,000</td><td><a href="https://tofa.no/laksefiske/nidelva/fiskekort-nidelva/">tofa.no</a></td></tr>
+      <tr><td>Under 16</td><td>Free (with season card)</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h4>Other Accessible Beats (Day Tickets on <a href="https://www.inatur.no">Inatur.no</a>)</h4>
+  <p>Vald 2 (Stryket), Vald 4 (Renna), Vald 7 (Nydalsdammen), Vald 14 (Selsbakkhogda), Vald 15 (Tempe). Some of the best beats require a <strong>lottery</strong> — apply by December 23 for the following season. See all beats: <a href="https://elveguiden.no/en/elv/nidelva-i-trondheim">elveguiden.no/nidelva</a></p>
+</div>
+
+<!-- STJORDALSELVA -->
+<div class="river-card">
+  <div class="river-card-header">
+    <div class="river-name">Stjordalselva</div>
+    <div class="river-meta">~15 min from Trondheim<br>Season: Jun 1 – Aug 31<br>Avg weight: 10–14 lbs</div>
+  </div>
+  <div class="river-badges">
+    <span class="badge badge-green">Best for First-Timers</span>
+    <span class="badge badge-blue">13 Beats</span>
+    <span class="badge badge-green">No Advance Booking Needed</span>
+  </div>
+  <p>~70 km river, one of Norway's top 10 most productive. 13 beats on <a href="https://elveguiden.no/en/elv/stjordalselva">Elveguiden</a>. Frequently recommended on forums as the best "DIY" river for first-time visitors to Norway.</p>
+
+  <h4>Best Public Access</h4>
+  <p><strong><a href="https://elveguiden.no/en/vald/stjordal-jff">Stjordal JFF</a></strong> — managed by local hunting/fishing club. ~40 beats across ~20–30 km of Stjørdalselva and Forra. Foreign nationals welcome <strong>without club membership</strong> (new from 2025).</p>
+  <table>
+    <thead><tr><th>Permit</th><th>Cost</th><th>Where to Buy</th></tr></thead>
+    <tbody>
+      <tr><td>Stjørdalskortet (river card, mandatory)</td><td>NOK 100</td><td><a href="https://elveguiden.no/en/elv/stjordalselva">elveguiden.no</a></td></tr>
+      <tr><td>Season pass (NJFF member)</td><td>NOK 6,000</td><td rowspan="2"><a href="https://elveguiden.no/no/vald/stjordal-jff">elveguiden.no</a> — on sale May 15 at 14:00 (250 cards, sells fast)</td></tr>
+      <tr><td>Season pass (foreign citizen, no membership needed)</td><td>NOK 8,500</td></tr>
+      <tr><td>Season pass from Jul 15 onward</td><td>~50% off</td><td><a href="https://elveguiden.no/no/vald/stjordal-jff">elveguiden.no</a></td></tr>
+      <tr><td>Day card</td><td>~NOK 500–700</td><td>Midtkil Camping, Best Fishing (Stjørdal), Best Gas (Hegra)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Other Beats</h4>
+  <p><a href="http://www.sona-camping.com">Flora Camping</a> (beat + accommodation, tel. +47 90752144), <a href="https://www.hembregard.no/english">Hembre Gard</a> (premium, 6–8 rods/week), Austkil (fly-only, tel. +47 90126963). See all beats: <a href="https://elveguiden.no/en/elv/stjordalselva">elveguiden.no/stjordalselva</a></p>
+</div>
+
+<!-- GAULA -->
+<div class="page-break"></div>
+<div class="river-card">
+  <div class="river-card-header">
+    <div class="river-name">Gaula</div>
+    <div class="river-meta">~45–60 min from Trondheim<br>Season: Jun 1 – Aug 31<br>Avg weight: 14–18 lbs</div>
+  </div>
+  <div class="river-badges">
+    <span class="badge badge-blue">World-Class River</span>
+    <span class="badge badge-blue">19 Beats</span>
+    <span class="badge badge-amber">Premium Beats Expensive</span>
+  </div>
+  <p>One of Norway's most famous salmon rivers. Second only to Tana in catch numbers. Fish over 40 lbs caught regularly. 200+ km long. Mix of expensive lodges and affordable association beats.</p>
+
+  <h4>Season Pass Options</h4>
+  <table>
+    <thead><tr><th>Beat</th><th>Season Pass</th><th>Day Card</th><th>Coverage</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Melhus JFF — Lena</td><td>NOK 2,700 (non-member)</td><td>NOK 400</td><td>1 section; best at flows ≤70 m³/s</td></tr>
+      <tr><td class="bold">Melhus JFF — Prestgarden-Bagøya</td><td>NOK 3,000 (non-member)</td><td>NOK 425</td><td>2 sections; best at 80–300 m³/s</td></tr>
+      <tr><td class="bold">Støren JFF — Støren + Sokna</td><td>NOK 5,500</td><td>NOK 450</td><td>~10 km mid-Gaula + 4 km Sokna (12 pools)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.5pt; color:var(--muted);">Melhus JFF: buy via Vipps #518979, contact Roger Lund +47 928 07 177. Støren JFF: <a href="https://www.inatur.no/laksefiske/58c82a8fe4b08bd4fa3f60b6">inatur.no</a> or Martin Bråten Grønøien +47 482 85 673. NJFF members save ~NOK 500–850.</p>
+
+  <h4>Day-Ticket Beats (No Season Pass)</h4>
+  <table>
+    <thead><tr><th>Beat</th><th>Details</th><th>Contact</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Borten/Løsen Fiskesameie</td><td>~2 km, both banks. ~NOK 450/day. Week cards coming 2026.</td><td>Gudbrand: +47 90549412</td></tr>
+      <tr><td class="bold">Aune Vald</td><td>3.3 km in 5 zones, max 20 fishers/day.</td><td>Ole Roger Aune: +47 93210212</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>River card:</strong> <a href="https://elveguiden.no/en/elv/gaula">Gaulakortet</a> — NOK 200 (includes disinfection), free for under 18. Buy at <a href="https://elveguiden.no/en/elv/gaula">elveguiden.no/gaula</a></p>
+  <p><strong>Total day cost:</strong> ~NOK 700–1,100 on association beats. Premium lodges (<a href="http://nfc-online.com/">NFC</a>, <a href="https://gaulasalmon.com/">Winsnes</a>) from EUR 3,000–5,000+/week. See all beats: <a href="https://elveguiden.no/en/elv/gaula">elveguiden.no/gaula</a></p>
+</div>
+
+<!-- ORKLA -->
+<div class="river-card">
+  <div class="river-card-header">
+    <div class="river-name">Orkla</div>
+    <div class="river-meta">~50 min from Trondheim<br>Season: Jun 1 – Aug 31<br>Avg weight: 14–20 lbs</div>
+  </div>
+  <div class="river-badges">
+    <span class="badge badge-green">Most Beat Options</span>
+    <span class="badge badge-blue">36 Beats</span>
+    <span class="badge badge-blue">Many Day Tickets Available</span>
+  </div>
+  <p>88 km salmon river with 36 beats on <a href="https://elveguiden.no/en/elv/orkla">Elveguiden</a> — the most of any river on this list. Fish over 40 lbs recorded. Many beats sell day/week tickets online.</p>
+
+  <h4>Season Pass Beats (Orkla JFF / MJFL — Open Access)</h4>
+  <table>
+    <thead><tr><th>Zone</th><th>Length</th><th>Season Pass</th><th>Day Card</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Sone 2 — Prestegaardsvaldet</td><td>1.8 km</td><td>NOK 3,000*</td><td>NOK 350</td></tr>
+      <tr><td class="bold">Sone 3/4 — Holstadholen/Ree</td><td>~1.8 km</td><td>NOK 3,000*</td><td>NOK 350</td></tr>
+      <tr><td class="bold">Sone 5 — Østre paa Aa</td><td>~0.8 km</td><td>NOK 3,000*</td><td>NOK 350</td></tr>
+      <tr><td class="bold">Sone 6 — Jordet</td><td>~0.5 km</td><td>NOK 4,500*</td><td>NOK 450</td></tr>
+      <tr><td class="bold">Talleras/Åsbøll</td><td>~0.45 km</td><td>NOK 3,000*</td><td>NOK 350</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.5pt; color:var(--muted);">* Non-member price. NJFF members save NOK 500. Returning anglers get 20% loyalty discount. Youth (16–20) ~50% off. Buy on <a href="https://www.inatur.no">inatur.no</a>. Contact: fiskeutvalget@orkla-jff.no</p>
+
+  <h4>Other Recommended Beats (Day/Week Tickets)</h4>
+  <table>
+    <thead><tr><th>Beat</th><th>Length</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="bold"><a href="https://elveguiden.no/en/vald/berbu">Berbu</a></td><td>150m</td><td>Only 2 day tickets/day. Fishing cabin NOK 400/night. Tel: +47 47859789</td></tr>
+      <tr><td class="bold"><a href="https://elveguiden.no/en/elv/orkla">Eggan Vald</a></td><td>1,400m</td><td>Day tickets on Elveguiden.</td></tr>
+      <tr><td class="bold"><a href="https://elveguiden.no/en/elv/orkla">Lo Laksefiske</a></td><td>2,000m</td><td>Day tickets on Elveguiden.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>River card:</strong> <a href="https://elveguiden.no/en/elv/orkla">Orklakort</a> — NOK 200 (mandatory, via <a href="https://elveguiden.no/no/elvekort/7">Elveguiden</a>). <strong>Total day cost:</strong> ~NOK 700–900. See all 36 beats: <a href="https://elveguiden.no/en/elv/orkla">elveguiden.no/orkla</a></p>
+</div>
+
+<!-- VERDALSELVA -->
+<div class="river-card">
+  <div class="river-card-header">
+    <div class="river-name">Verdalselva</div>
+    <div class="river-meta">~1 hr 10 min from Trondheim<br>Season: Jun 1 – Aug 31<br>Avg weight: ~14 lbs</div>
+  </div>
+  <div class="river-badges">
+    <span class="badge badge-green">Excellent Season Pass Value</span>
+    <span class="badge badge-blue">26 Open-Access Zones</span>
+  </div>
+  <p>Productive and varied river (~84 km system). From waterfalls to broad glides. <strong>Verdal JFF</strong> manages 26 open-access zones covering ~25 km — one of the best season pass deals in Norway.</p>
+
+  <h4>VJFF Season Pass (Covers All 26 Zones)</h4>
+  <table>
+    <thead><tr><th>Permit</th><th>Cost</th><th>Where to Buy</th></tr></thead>
+    <tbody>
+      <tr><td>Desinfiseringskort (mandatory)</td><td>NOK 150</td><td rowspan="4"><a href="https://www.inatur.no/laksefiske/50fc3719e4b0360f5f378aaf">inatur.no</a> or Vuku Bilsenter / Nava Sportsforretning</td></tr>
+      <tr><td>Season pass (non-member)</td><td>NOK 3,000</td></tr>
+      <tr><td>Season pass (NJFF member)</td><td>NOK 2,000</td></tr>
+      <tr><td>Day card (non-member / member)</td><td>NOK 450 / 350</td></tr>
+      <tr><td>Youth season pass (16–23, NJFF)</td><td>NOK 500</td><td></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.5pt; color:var(--muted);">1 rod per person. Quota: 2 salmon killed/season (under 65 cm only), 1/day. Breaks even in 7 days.</p>
+
+  <h4>Private Beats (Separate From VJFF)</h4>
+  <p><strong><a href="https://elveguiden.no/en/elv/verdalselva">Ekle</a></strong> (2,000m), <strong>Lyng Mellom Vestre</strong> (1,000m, tel. +47 92460336), <strong><a href="https://verdalsbruket.no/en/fiske/laksefiske/">Værdalbruket</a></strong> (4 private zones, 2–3 rods/day).</p>
+  <p><strong>Premium:</strong> <a href="https://austneslaks.no/austens-the-salmon-lodge/?lang=en">Austnes Salmon Lodge</a> — exclusive, 6–8 rods/week, 6,000m of water.</p>
+  <p><strong>Total day cost:</strong> ~NOK 500–700. See all beats: <a href="https://elveguiden.no/en/elv/verdalselva">elveguiden.no/verdalselva</a></p>
+</div>
+
+<!-- NAMSEN -->
+<div class="page-break"></div>
+<div class="river-card">
+  <div class="river-card-header">
+    <div class="river-name">Namsen</div>
+    <div class="river-meta">~2.5 hrs from Trondheim<br>Season: Jun 1 – Aug 31<br>Avg weight: 40–45 lbs</div>
+  </div>
+  <div class="river-badges">
+    <span class="badge badge-blue">"Queen of Rivers"</span>
+    <span class="badge badge-blue">22+ Beats</span>
+    <span class="badge badge-amber">Most Expensive</span>
+  </div>
+  <p>One of Norway's "Big Four" rivers. Famous for bank fishing and traditional boat fishing (elvebat). Fish regularly over 20 kg, with 50+ lb salmon not unusual.</p>
+
+  <h4>Season Pass Beats (Open Access)</h4>
+  <table>
+    <thead><tr><th>Beat</th><th>Season Pass</th><th>Day Card</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="bold" style="color:var(--green);">Nedre Namsen</td><td>NOK 500 (land) / 600 (boat)</td><td>NOK 200</td><td>Near Namsos town. Break-even: 3 days. <a href="https://www.inatur.no/laksefiske/53983d8ae4b067e5bd9072c5">inatur.no</a></td></tr>
+      <tr><td class="bold">Seter-Namsen</td><td>NOK 1,200</td><td>NOK 250</td><td>~5 km, upper Namsen (Grong). Season: Jul 15 – Sep 15. <a href="https://www.inatur.no/laksefiske/53984826e4b06c3427961c98">inatur.no</a></td></tr>
+      <tr><td class="bold">Bjøra (Overhalla JFF)</td><td>NOK 2,000 (non-member)</td><td>NOK 450</td><td>16 km tributary. 15 season passes by draw (May 8), unsold go to open sale. <a href="https://www.inatur.no/laksefiske/6620cefef3d3246b94b0d8c1">inatur.no</a></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.5pt; color:var(--muted);">Namsen Elvekortet (free registration) is mandatory for all beats — <a href="https://elveguiden.no/no/elvekort/127">get it on elveguiden.no</a>.</p>
+
+  <h4>Premium Beats (Day/Week Tickets, No Season Pass)</h4>
+  <table>
+    <thead><tr><th>Beat</th><th>Details</th><th>Contact</th></tr></thead>
+    <tbody>
+      <tr><td class="bold"><a href="https://elveguiden.no/en/vald/fiskumfoss">Fiskumfoss</a></td><td>~900m below the iconic 34m waterfall. One of Norway's most famous beats.</td><td>Stig Magne Fiskum: +47 91364822</td></tr>
+      <tr><td><a href="https://elveguiden.no/en/elv/namsenvassdraget">Eida</a></td><td>Permits on Elveguiden.</td><td></td></tr>
+      <tr><td><a href="https://elveguiden.no/en/elv/namsenvassdraget">Grong Gard</a></td><td>Permits on Elveguiden.</td><td></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Namsen tributaries:</strong> <a href="https://fishnamsen.no/namsen/bjora/">Bjora</a> (sea trout + salmon) | <a href="https://fishnamsen.no/en/description-rivers/">Sanddola</a> (40 km, unregulated)</p>
+  <p><strong>Total day cost:</strong> ~NOK 2,500+ on premium beats (Namsen is the most expensive river on this list), but Nedre Namsen offers budget entry at NOK 200/day. See all beats: <a href="https://elveguiden.no/en/elv/namsenvassdraget">elveguiden.no/namsen</a> | <a href="https://fishnamsen.no/en/">fishnamsen.no</a></p>
+</div>
+
+<!-- SURNA -->
+<div class="river-card">
+  <div class="river-card-header">
+    <div class="river-name">Surna</div>
+    <div class="river-meta">~2 hrs SW of Trondheim<br>Season: Jun 1 – Aug 31<br>Avg weight: —</div>
+  </div>
+  <div class="river-badges">
+    <span class="badge badge-blue">18 Beats</span>
+    <span class="badge badge-amber">Stock Concerns / Tighter Rules</span>
+  </div>
+  <p>78 km river with 90+ years of salmon tourism history. Has faced stock challenges in recent years — regulations may be stricter than other rivers. Check current-year rules carefully.</p>
+
+  <h4>Season Pass Beats</h4>
+  <table>
+    <thead><tr><th>Zone</th><th>Season Pass</th><th>Day Card</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">04 — Skei og omegn Fiskelag</td><td>NOK 3,500 (half: 2,000)</td><td>NOK 400</td><td>2.5 km, both banks. Near Surnadal centre. Good for beginners. <a href="https://elveguiden.no/no/vald/04-skeiomegn-fiskelag">elveguiden.no</a></td></tr>
+      <tr><td class="bold">08 — Krangnes/Sogge</td><td>NOK 3,900 (half: 2,200)</td><td>NOK 450</td><td>Excellent fly fishing. 3 shelters. Contact: Kjell Sogge +47 98665078. <a href="https://elveguiden.no/no/vald/08-krangnessogge">elveguiden.no</a></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.5pt; color:var(--muted);">Half-season cards run from ~Jul 16–20 to Aug 31. Break-even: ~9 days (full season) or ~5 days (half season). Children under 18 free.</p>
+
+  <h4>Day-Ticket Beats</h4>
+  <p><strong><a href="http://www.honnstad-mogstad.no">Honnstad og Mogstad Fiskelag</a></strong> (Zone 09) — 15 landowners, ~3 km in 5 zones. Day, 3-day, and weekly cards.</p>
+  <p><strong>Zone 01 — Vasseng/Sæter/Sylte</strong> — 3.9 km, cheapest on Surna at NOK 150/day. Contact: Ingebrigt Bolme +47 412 05 363.</p>
+  <p><strong>River card:</strong> <a href="https://elveguiden.no/en/elv/surna">Surnakortet</a> via Elveguiden (mandatory). <strong>Total day cost:</strong> ~NOK 600–800 on most beats. See all beats: <a href="https://elveguiden.no/en/elv/surna">elveguiden.no/surna</a></p>
+</div>
+
+<!-- ════════════════════════ 5. COMPARISON TABLE ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">5. River Comparison</h2>
+<p class="section-subtitle">At-a-glance comparison ranked by visitor accessibility</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>River</th>
+      <th>Drive</th>
+      <th>Best Public Beat</th>
+      <th>Day Cost (total)</th>
+      <th>Avg Fish</th>
+      <th>Visitor Rating</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td class="bold">Nidelva</td>
+      <td>In city</td>
+      <td>Vald 13 Bykortet</td>
+      <td>~NOK 450</td>
+      <td>Large</td>
+      <td style="color:var(--green);font-weight:700;">★★★★★</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td class="bold">Stjordalselva</td>
+      <td>~15 min</td>
+      <td>Stjordal JFF (40 pools)</td>
+      <td>~NOK 700–800</td>
+      <td>10–14 lbs</td>
+      <td style="color:var(--green);font-weight:700;">★★★★★</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td class="bold">Orkla</td>
+      <td>~50 min</td>
+      <td>Berbu, Eggan, Lo + 33 more</td>
+      <td>~NOK 700–900</td>
+      <td>14–20 lbs</td>
+      <td style="color:var(--green);font-weight:700;">★★★★</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td class="bold">Gaula</td>
+      <td>~45–60 min</td>
+      <td>Borten/Losen, Storen area</td>
+      <td>~NOK 700–1,100</td>
+      <td>14–18 lbs</td>
+      <td style="color:var(--amber);font-weight:700;">★★★★</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td class="bold">Verdalselva</td>
+      <td>~1h 10m</td>
+      <td>Ekle, Volden, Lyng</td>
+      <td>~NOK 500–700</td>
+      <td>~14 lbs</td>
+      <td style="color:var(--amber);font-weight:700;">★★★</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td class="bold">Surna</td>
+      <td>~2 hrs SW</td>
+      <td>Honnstad og Mogstad (Beat 09)</td>
+      <td>~NOK 600–800</td>
+      <td>—</td>
+      <td style="color:var(--amber);font-weight:700;">★★★</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td class="bold">Namsen</td>
+      <td>~2.5 hrs</td>
+      <td>Fiskumfoss</td>
+      <td>~NOK 2,500+</td>
+      <td>40–45 lbs</td>
+      <td style="color:var(--amber);font-weight:700;">★★★</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box box-green mt">
+  <div class="box-title">Our Recommendation for First-Time Visitors</div>
+  Start with <strong>Stjordalselva</strong> (Stjordal JFF beat) or <strong>Nidelva</strong> (Vald 13 Bykortet). Both are very close to Trondheim, have clearly public access, require no advance lottery or booking, and offer affordable day tickets. Stjordalselva is considered one of the best "DIY" rivers in Norway.
+</div>
+
+<!-- ════════════════════════ 6. WILDERNESS & SEA TROUT ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">6. Wilderness, Forests &amp; Sea Trout Tributaries</h2>
+<p class="section-subtitle">Which rivers offer the best nature experience, undammed water, and light-tackle tributary fishing</p>
+
+<h3>Dam Status &amp; Wild River Rankings</h3>
+<table>
+  <thead>
+    <tr><th>Rank</th><th>River</th><th>Dam Status</th><th>Protected?</th></tr>
+  </thead>
+  <tbody>
+    <tr style="background:var(--green-light);">
+      <td>1</td><td class="bold">Gaula</td><td>Completely undammed and unregulated</td><td>Vernet vassdrag (Verneplan III, 1986)</td>
+    </tr>
+    <tr style="background:var(--green-light);">
+      <td>2</td><td class="bold">Verdalselva</td><td>Unregulated — no hydropower</td><td>Protected against development</td>
+    </tr>
+    <tr>
+      <td>3</td><td class="bold">Stjordalselva</td><td>Partially regulated (Forra tributary is protected and wild)</td><td>Forra: Vernet vassdrag (1986)</td>
+    </tr>
+    <tr>
+      <td>4</td><td class="bold">Namsen</td><td>Partially regulated (Sanddola tributary is unregulated)</td><td>Headwaters in Borgefjell NP</td>
+    </tr>
+    <tr>
+      <td>5</td><td class="bold">Orkla</td><td>5 hydropower stations, 5 reservoirs</td><td>No</td>
+    </tr>
+    <tr>
+      <td>6</td><td class="bold">Surna</td><td>Trollheim power plant; tributaries diverted</td><td>National Salmon River only</td>
+    </tr>
+    <tr>
+      <td>7</td><td class="bold">Nidelva</td><td>6 hydropower stations — most regulated</td><td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Natural Forests &amp; National Parks</h3>
+<table>
+  <thead>
+    <tr><th>River</th><th>Nearby Wilderness</th><th>Forest Type</th><th>Nature Rating</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bold">Namsen</td>
+      <td><strong>3 national parks</strong> (Borgefjell, Lierne, Blaafjella-Skjakerfjella). Globally rare <strong>boreal rainforest</strong>. 16 wilderness cabins. Most remote valley.</td>
+      <td>Old spruce, boreal rainforest, mountain birch</td>
+      <td style="color:var(--green);font-weight:700;">★★★★★</td>
+    </tr>
+    <tr>
+      <td class="bold">Stjordalselva</td>
+      <td><strong>Skarvan og Roltdalen NP</strong> (441 km2). Pristine ancient spruce forest in Roltdalen — largest roadless valley in Trondelag. Proposed Meraker NP.</td>
+      <td>Ancient spruce, mountain birch</td>
+      <td style="color:var(--green);font-weight:700;">★★★★★</td>
+    </tr>
+    <tr>
+      <td class="bold">Verdalselva</td>
+      <td><strong>Blaafjella-Skjakerfjella NP</strong> (1,931 km2 — 4th largest in mainland Norway). Undisturbed old-growth forest. All large predators present.</td>
+      <td>Old-growth spruce (urskog)</td>
+      <td style="color:var(--green);font-weight:700;">★★★★</td>
+    </tr>
+    <tr>
+      <td class="bold">Gaula</td>
+      <td><strong>Forollhogna NP</strong> (1,062 km2). Deep coniferous valleys in upper reaches. 70 km pilgrim trail. Entirely wild, undammed river.</td>
+      <td>Conifer, birch, alpine meadow</td>
+      <td style="color:var(--green);font-weight:700;">★★★★</td>
+    </tr>
+    <tr>
+      <td class="bold">Orkla / Surna</td>
+      <td><strong>Trollheimen</strong> protected landscape. <strong>Svartaamoen</strong>: 500-year-old pine forest. <strong>Innerdalen</strong>: "Norway's most beautiful valley."</td>
+      <td>Ancient pine, spruce, birch</td>
+      <td style="color:var(--amber);font-weight:700;">★★★★</td>
+    </tr>
+    <tr>
+      <td class="bold">Nidelva</td>
+      <td>Bymarka (80 km2 urban forest, 200 km trails). Not true wilderness.</td>
+      <td>Mixed boreal</td>
+      <td style="color:var(--muted);font-weight:700;">★★</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Sea Trout in Tributaries</h3>
+
+<div class="box box-amber">
+  <div class="box-title">Important: Sea Trout Are Protected on Most Rivers</div>
+  Sea trout populations around Trondheimsfjorden have collapsed. On most rivers (Nidelva, Stjordalselva, Gaula, Orkla, Verdalselva, Surna), all sea trout <strong>must be released alive</strong>. The <strong>Namsen system is the only exception</strong> — you can keep sea trout there (1 per day, min 35 cm).
+</div>
+
+<table>
+  <thead>
+    <tr><th>River</th><th>Best Tributary</th><th>Sea Trout</th><th>Character</th></tr>
+  </thead>
+  <tbody>
+    <tr style="background:var(--green-light);">
+      <td class="bold">Namsen</td>
+      <td><strong>Bjora</strong> (~20m wide, famous for sea trout, permits at Bjora Camping)<br><strong>Sanddola</strong> (40 km, unregulated, fly fishing from bank)</td>
+      <td style="color:var(--green);font-weight:700;">Can keep (1/day)</td>
+      <td>Light single-hand rod water. Mandatory light tackle in low water.</td>
+    </tr>
+    <tr>
+      <td class="bold">Gaula</td>
+      <td><strong>Sokna</strong> ("open fishing" via Storen JFF — more accessible than main river)<br><strong>Bua, Forda</strong> (light tackle water)</td>
+      <td style="color:var(--red);">Must release</td>
+      <td>"Large brooks demanding careful wading and light fishing methods." Undammed. Dynamic after rain.</td>
+    </tr>
+    <tr>
+      <td class="bold">Stjordalselva</td>
+      <td><strong>Forra</strong> (12–13 km, fly-only from Jul 1, requires SJFF membership)<br><strong>Sona</strong> (6 km smaller water)</td>
+      <td style="color:var(--red);">Must release</td>
+      <td>Forra is wild and protected. No day passes — need club membership.</td>
+    </tr>
+    <tr>
+      <td class="bold">Verdalselva</td>
+      <td><strong>Inna, Helgaa</strong> (forming rivers — undammed, active restoration)</td>
+      <td style="color:var(--red);">Must release</td>
+      <td>Restoration making tributaries more accessible. Verdalskortet covers 70–80% of municipality waters.</td>
+    </tr>
+    <tr>
+      <td class="bold">Orkla</td>
+      <td>Inna, Skjenaldelva (very small — some years 1–2 fish total)</td>
+      <td style="color:var(--red);">Must release</td>
+      <td>Tributaries not noted for sea trout. Regulated by hydropower.</td>
+    </tr>
+    <tr>
+      <td class="bold">Surna</td>
+      <td>Rinna, Vindola (water diverted by hydropower)</td>
+      <td style="color:var(--red);">Must release</td>
+      <td>Tributaries gutted by water diversion. Worst option.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box box-green mt">
+  <div class="box-title">Best Combo: Fishing + Wilderness + Sea Trout</div>
+  <strong>Namsen</strong> is the clear winner — it's the only river where you can keep sea trout, the Bjora tributary is perfect for light tackle, and you're surrounded by 3 national parks with rare boreal rainforest. <strong>Gaula</strong> is the runner-up for its completely wild, undammed character and accessible light-tackle tributaries (Sokna via Storen JFF), though sea trout must be released.
+</div>
+
+<!-- ════════════════════════ 7. CAMPING RULES ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">7. Camping &amp; Wild Camping Rules</h2>
+<p class="section-subtitle">Norway's allemannsretten (right to roam) and what it means for anglers</p>
+
+<div class="box box-green">
+  <div class="box-title">Wild Camping Is Legal</div>
+  Under Norway's <strong>Outdoor Recreation Act (Friluftsloven)</strong>, everyone — residents and visitors — has the right to camp on uncultivated land (utmark) without the landowner's permission. This includes forests, mountains, moorlands, and most riverbanks.
+</div>
+
+<h3>Core Rules</h3>
+<div class="rule-grid">
+  <div class="rule-item">
+    <div class="rule-label">150m from Houses</div>
+    <div class="rule-text">Your tent must be at least 150 metres from any inhabited house or cabin. This is a hard legal minimum.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">Max 2 Nights</div>
+    <div class="rule-text">You can stay up to 2 nights in the same spot without asking permission. Longer in remote mountain areas.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">Uncultivated Land Only</div>
+    <div class="rule-text">No camping on fields, meadows, gardens, pastures, or fenced areas without owner's permission.</div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-label">Leave No Trace</div>
+    <div class="rule-text">Pack out all rubbish. Human waste: dig 20–25 cm hole, 50+ m from water. Grey water: 50+ m from water.</div>
+  </div>
+</div>
+
+<h3>Campfire Rules</h3>
+<div class="box box-red">
+  <div class="box-title">Fire Ban: 15 April – 15 September</div>
+  Open fires are <strong>banned</strong> near forests and uncultivated land during this period — which covers the entire salmon season. <strong>Bring a gas stove.</strong> Gas/camping stoves are permitted on non-flammable surfaces (rock, gravel), away from vegetation. During extreme drought, municipalities can ban even gas stoves — check local conditions.
+</div>
+
+<h3>Campervan / Motorhome Rules</h3>
+<p>Allemannsretten does <strong>not</strong> apply to motor vehicles. You cannot drive off-road. You can park on road shoulders, lay-bys, and public parking areas. The 150m and 2-night rules apply. Grey/black water must be emptied <strong>only</strong> at official dump stations. Do not set up awnings, chairs, or generators at roadside parking — this turns "parking" into "camping" and may trigger restrictions.</p>
+
+<h3>Dogs</h3>
+<p>Must be <strong>leashed from 1 April – 20 August</strong> nationwide (overlaps with salmon season).</p>
+
+<!-- ════════════════════════ 8. CAMPSITES ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">8. Campsites Near Each River</h2>
+<p class="section-subtitle">Recommended established campsites for fishing visitors</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>River</th>
+      <th>Campsite</th>
+      <th>Highlights</th>
+      <th>Est. Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bold">Nidelva</td>
+      <td>Flakk Camping</td>
+      <td>11 km from city. Cabins, tent/caravan spaces. By the fjord.</td>
+      <td>Cabins from NOK 650</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Storsand Gard Camping</td>
+      <td>~17 km NE, near airport. Open May–Sep.</td>
+      <td>Tent/caravan pitches available</td>
+    </tr>
+    <tr>
+      <td class="bold">Stjordalselva</td>
+      <td>Sona Camping ★</td>
+      <td><strong>Best fishing pool right beside camping.</strong> Licences sold on-site. 10 cabins. ~20 min from airport.</td>
+      <td>Cabins + pitches</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Midtkil Camping</td>
+      <td>22 cabins (2–4 beds). Close to river. Fishing licence sales.</td>
+      <td>Cabins from NOK 400</td>
+    </tr>
+    <tr>
+      <td class="bold">Gaula</td>
+      <td>Storen Camping ★</td>
+      <td>Directly on the Gaula. 35 caravan + 10 tent spaces + 5 cabins. Licences on-site. Walking distance to Storen.</td>
+      <td>NOK 100–250 (tent)</td>
+    </tr>
+    <tr>
+      <td class="bold">Orkla</td>
+      <td>Orkla Camping ★</td>
+      <td>Modern cabins with kitchen/bathroom. 10 min walk from Orkanger centre. Free WiFi.</td>
+      <td>Cabins from NOK 500</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Trasavika Camping</td>
+      <td>5 km from Orkla. Year-round cabins. Fjord views. Licensed cafe.</td>
+      <td>Cabins available</td>
+    </tr>
+    <tr>
+      <td class="bold">Verdalselva</td>
+      <td>Stiklestad Camping ★</td>
+      <td><strong>Sells fishing permits for own 1,800m stretch.</strong> Log cabins. Year-round.</td>
+      <td>Cabins from NOK 400</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Verdalselva Fishing Camp</td>
+      <td>10 wooden cabins right on the river. "First cast a few metres from bed."</td>
+      <td>Cabins available</td>
+    </tr>
+    <tr>
+      <td class="bold">Namsen</td>
+      <td>Harran Camping ★</td>
+      <td>21 cabins, 57 pitches. Mini golf, playground, river swimming. Centre of Harran.</td>
+      <td>Tent+car ~NOK 100<br>Cabins NOK 300–900</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Namsen Fishing Camp</td>
+      <td>By the Namsen, 20 km east of Namsos. Cabins, tent, caravan/camper.</td>
+      <td>Various</td>
+    </tr>
+    <tr>
+      <td class="bold">Surna</td>
+      <td>Surnadal Camping ★</td>
+      <td>On the river, 500m from town. 21 cabins, 75 pitches. Fishing card sales. Pet-friendly.</td>
+      <td>From ~EUR 35/night</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="small mt">★ = Particularly recommended for fishing visitors (on the river, sells permits).</p>
+
+<!-- ════════════════════════ 7. CHECKLIST ════════════════════════ -->
+<div class="page-break"></div>
+<h2 class="section-title">9. Quick-Start Checklist</h2>
+<p class="section-subtitle">Everything to do before and during your trip</p>
+
+<h3>Before Your Trip</h3>
+<ul class="checklist">
+  <li>Pay the <strong>national fishing fee</strong> (fiskeravgift) online at fiskeravgift.miljodirektoratet.no</li>
+  <li>Buy the <strong>river card</strong> for your chosen river on elveguiden.no</li>
+  <li>Buy <strong>beat permits</strong> (fiskekort) on elveguiden.no, scanatura.no, inatur.no, or contact beat owner</li>
+  <li>Check <strong>current-year regulations</strong> at miljodirektoratet.no (published April/May)</li>
+  <li><strong>Disinfect or dry all gear</strong> that has been used abroad — 48+ hours fully dry, or use chemical disinfection on arrival</li>
+  <li>Pack <strong>barbless hooks</strong>, landing net, rubber-soled wading boots (no felt soles)</li>
+  <li>Bring a <strong>gas camping stove</strong> (campfires banned during fishing season)</li>
+  <li>Book campsite accommodation if not wild camping</li>
+</ul>
+
+<h3>At the River</h3>
+<ul class="checklist">
+  <li>Carry proof of <strong>fiskeravgift + river card + beat permit</strong> (inspectors can check)</li>
+  <li>Visit a <strong>disinfection station</strong> if you haven't dried gear for 48+ hours</li>
+  <li>Check <strong>beat-specific rules</strong> (fly-only? single hooks? quotas?)</li>
+  <li><strong>Report all catches</strong> — kept and released — via the card system or app</li>
+  <li>Respect <strong>catch-and-release rules</strong> for females and oversized fish</li>
+  <li>If wild camping: 150m from houses, max 2 nights, leave no trace</li>
+  <li>No campfires — use gas stove only</li>
+</ul>
+
+<!-- ════════════════════════ 8. RESOURCES ════════════════════════ -->
+<h2 class="section-title mt" style="margin-top:20px;">10. Key Websites &amp; Resources</h2>
+
+<table>
+  <thead><tr><th>What</th><th>Website</th></tr></thead>
+  <tbody>
+    <tr><td class="bold">National Fishing Fee</td><td><a href="https://fiskeravgift.miljodirektoratet.no">fiskeravgift.miljodirektoratet.no</a></td></tr>
+    <tr><td class="bold">River Cards &amp; Beat Permits</td><td><a href="https://elveguiden.no/en/">elveguiden.no</a> &nbsp;|&nbsp; <a href="https://scanatura.no">scanatura.no</a> &nbsp;|&nbsp; <a href="https://www.inatur.no">inatur.no</a></td></tr>
+    <tr><td class="bold">Regulations</td><td><a href="https://www.miljodirektoratet.no">miljodirektoratet.no</a> &nbsp;|&nbsp; <a href="https://lovdata.no">lovdata.no</a></td></tr>
+    <tr><td class="bold">Disinfection Info</td><td><a href="https://www.mattilsynet.no">mattilsynet.no</a></td></tr>
+    <tr><td class="bold">Gaula River</td><td><a href="https://elveguiden.no/en/elv/gaula">elveguiden.no/gaula</a> &nbsp;|&nbsp; <a href="https://gaulaelva.no">gaulaelva.no</a></td></tr>
+    <tr><td class="bold">Orkla River</td><td><a href="https://elveguiden.no/en/elv/orkla">elveguiden.no/orkla</a> &nbsp;|&nbsp; <a href="http://orklaelva.no">orklaelva.no</a></td></tr>
+    <tr><td class="bold">Namsen River</td><td><a href="https://elveguiden.no/en/elv/namsenvassdraget">elveguiden.no/namsen</a> &nbsp;|&nbsp; <a href="https://fishnamsen.no/en/">fishnamsen.no</a> &nbsp;|&nbsp; <a href="https://en.namsen.no">en.namsen.no</a></td></tr>
+    <tr><td class="bold">Namsen — Bjora</td><td><a href="https://fishnamsen.no/namsen/bjora/">fishnamsen.no/bjora</a> (sea trout tributary)</td></tr>
+    <tr><td class="bold">Stjordalselva</td><td><a href="https://elveguiden.no/en/elv/stjordalselva">elveguiden.no/stjordalselva</a></td></tr>
+    <tr><td class="bold">Nidelva (TOFA)</td><td><a href="https://tofa.no/laksefiske/nidelva/">tofa.no</a> &nbsp;|&nbsp; <a href="https://elveguiden.no/en/elv/nidelva-i-trondheim">elveguiden.no/nidelva</a></td></tr>
+    <tr><td class="bold">Verdalselva</td><td><a href="https://elveguiden.no/en/elv/verdalselva">elveguiden.no/verdalselva</a></td></tr>
+    <tr><td class="bold">Surna</td><td><a href="https://elveguiden.no/en/elv/surna">elveguiden.no/surna</a> &nbsp;|&nbsp; <a href="http://www.honnstad-mogstad.no">honnstad-mogstad.no</a></td></tr>
+  </tbody>
+</table>
+
+<div class="box box-blue mt">
+  <div class="box-title">Disclaimer</div>
+  This guide is for informational purposes. Regulations change annually. Always verify current-year rules with official Norwegian sources before fishing. Prices are approximate and based on 2025 data.
+</div>
+
+</body>
+</html>
