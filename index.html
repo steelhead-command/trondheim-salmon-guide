@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trondheim Salmon Rivers — Visitor's Guide</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
 
@@ -367,6 +370,137 @@
     font-size: 8pt;
     color: var(--muted);
   }
+
+  /* ── MAPS ── */
+  .river-minimap {
+    height: 300px;
+    width: 100%;
+    border-radius: 6px;
+    margin-top: 10px;
+    border: 1.5px solid var(--border);
+    z-index: 0;
+  }
+
+  .river-map-full {
+    height: 600px;
+    width: 100%;
+    border-radius: 8px;
+    margin: 12px 0;
+    border: 1.5px solid var(--border);
+    z-index: 0;
+  }
+
+  .map-section-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    background: white;
+    page-break-inside: avoid;
+  }
+
+  .map-section-card h3 {
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+
+  .map-section-card .map-subtitle {
+    font-size: 8.5pt;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 8px 0 4px;
+    font-size: 8pt;
+  }
+
+  .map-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .map-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+
+  .leaflet-popup-content-wrapper {
+    border-radius: 6px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 9pt !important;
+  }
+
+  .leaflet-popup-content {
+    margin: 10px 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .popup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .popup-type {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 8px;
+    font-size: 7pt;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .popup-type-season { background: var(--green-light); color: var(--green); }
+  .popup-type-day { background: var(--accent-light); color: var(--accent); }
+  .popup-type-camp { background: var(--amber-light); color: var(--amber); }
+  .popup-type-premium { background: var(--red-light); color: var(--red); }
+
+  .popup-detail {
+    font-size: 8pt;
+    color: var(--slate);
+    margin: 2px 0;
+  }
+
+  .popup-link {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  @media screen and (max-width: 768px) {
+    .river-minimap { height: 250px; }
+    .river-map-full { height: 400px; }
+  }
+
+  @media print {
+    .river-minimap,
+    .river-map-full,
+    .map-legend,
+    #explore-maps { display: none !important; }
+    .map-print-note { display: block !important; }
+  }
+
+  .map-print-note {
+    display: none;
+    padding: 8px 12px;
+    background: var(--light);
+    border-radius: 6px;
+    font-size: 8pt;
+    color: var(--muted);
+    text-align: center;
+    margin: 8px 0;
+  }
 </style>
 </head>
 <body>
@@ -397,6 +531,7 @@
   <li><span class="toc-num">8</span> <span>Campsites Near Each River</span></li>
   <li><span class="toc-num">9</span> <span>Quick-Start Checklist</span></li>
   <li><span class="toc-num">10</span> <span>Key Websites &amp; Resources</span></li>
+  <li><span class="toc-num">11</span> <span>Interactive River Maps</span> — explore beats, layers &amp; terrain</li>
 </ul>
 
 <div class="box box-blue">
@@ -636,6 +771,8 @@
 
   <h4>Other Accessible Beats (Day Tickets on <a href="https://www.inatur.no">Inatur.no</a>)</h4>
   <p>Vald 2 (Stryket), Vald 4 (Renna), Vald 7 (Nydalsdammen), Vald 14 (Selsbakkhogda), Vald 15 (Tempe). Some of the best beats require a <strong>lottery</strong> — apply by December 23 for the following season. See all beats: <a href="https://elveguiden.no/en/elv/nidelva-i-trondheim">elveguiden.no/nidelva</a></p>
+  <div id="minimap-nidelva" class="river-minimap"></div>
+  <div class="map-print-note">Interactive map available in the web version of this guide.</div>
 </div>
 
 <!-- STJORDALSELVA -->
@@ -666,6 +803,8 @@
 
   <h4>Other Beats</h4>
   <p><a href="http://www.sona-camping.com">Flora Camping</a> (beat + accommodation, tel. +47 90752144), <a href="https://www.hembregard.no/english">Hembre Gard</a> (premium, 6–8 rods/week), Austkil (fly-only, tel. +47 90126963). See all beats: <a href="https://elveguiden.no/en/elv/stjordalselva">elveguiden.no/stjordalselva</a></p>
+  <div id="minimap-stjordalselva" class="river-minimap"></div>
+  <div class="map-print-note">Interactive map available in the web version of this guide.</div>
 </div>
 
 <!-- GAULA -->
@@ -704,6 +843,8 @@
 
   <p><strong>River card:</strong> <a href="https://elveguiden.no/en/elv/gaula">Gaulakortet</a> — NOK 200 (includes disinfection), free for under 18. Buy at <a href="https://elveguiden.no/en/elv/gaula">elveguiden.no/gaula</a></p>
   <p><strong>Total day cost:</strong> ~NOK 700–1,100 on association beats. Premium lodges (<a href="http://nfc-online.com/">NFC</a>, <a href="https://gaulasalmon.com/">Winsnes</a>) from EUR 3,000–5,000+/week. See all beats: <a href="https://elveguiden.no/en/elv/gaula">elveguiden.no/gaula</a></p>
+  <div id="minimap-gaula" class="river-minimap"></div>
+  <div class="map-print-note">Interactive map available in the web version of this guide.</div>
 </div>
 
 <!-- ORKLA -->
@@ -742,6 +883,8 @@
     </tbody>
   </table>
   <p><strong>River card:</strong> <a href="https://elveguiden.no/en/elv/orkla">Orklakort</a> — NOK 200 (mandatory, via <a href="https://elveguiden.no/no/elvekort/7">Elveguiden</a>). <strong>Total day cost:</strong> ~NOK 700–900. See all 36 beats: <a href="https://elveguiden.no/en/elv/orkla">elveguiden.no/orkla</a></p>
+  <div id="minimap-orkla" class="river-minimap"></div>
+  <div class="map-print-note">Interactive map available in the web version of this guide.</div>
 </div>
 
 <!-- VERDALSELVA -->
@@ -773,6 +916,8 @@
   <p><strong><a href="https://elveguiden.no/en/elv/verdalselva">Ekle</a></strong> (2,000m), <strong>Lyng Mellom Vestre</strong> (1,000m, tel. +47 92460336), <strong><a href="https://verdalsbruket.no/en/fiske/laksefiske/">Værdalbruket</a></strong> (4 private zones, 2–3 rods/day).</p>
   <p><strong>Premium:</strong> <a href="https://austneslaks.no/austens-the-salmon-lodge/?lang=en">Austnes Salmon Lodge</a> — exclusive, 6–8 rods/week, 6,000m of water.</p>
   <p><strong>Total day cost:</strong> ~NOK 500–700. See all beats: <a href="https://elveguiden.no/en/elv/verdalselva">elveguiden.no/verdalselva</a></p>
+  <div id="minimap-verdalselva" class="river-minimap"></div>
+  <div class="map-print-note">Interactive map available in the web version of this guide.</div>
 </div>
 
 <!-- NAMSEN -->
@@ -811,6 +956,8 @@
   </table>
   <p><strong>Namsen tributaries:</strong> <a href="https://fishnamsen.no/namsen/bjora/">Bjora</a> (sea trout + salmon) | <a href="https://fishnamsen.no/en/description-rivers/">Sanddola</a> (40 km, unregulated)</p>
   <p><strong>Total day cost:</strong> ~NOK 2,500+ on premium beats (Namsen is the most expensive river on this list), but Nedre Namsen offers budget entry at NOK 200/day. See all beats: <a href="https://elveguiden.no/en/elv/namsenvassdraget">elveguiden.no/namsen</a> | <a href="https://fishnamsen.no/en/">fishnamsen.no</a></p>
+  <div id="minimap-namsen" class="river-minimap"></div>
+  <div class="map-print-note">Interactive map available in the web version of this guide.</div>
 </div>
 
 <!-- SURNA -->
@@ -839,6 +986,8 @@
   <p><strong><a href="http://www.honnstad-mogstad.no">Honnstad og Mogstad Fiskelag</a></strong> (Zone 09) — 15 landowners, ~3 km in 5 zones. Day, 3-day, and weekly cards.</p>
   <p><strong>Zone 01 — Vasseng/Sæter/Sylte</strong> — 3.9 km, cheapest on Surna at NOK 150/day. Contact: Ingebrigt Bolme +47 412 05 363.</p>
   <p><strong>River card:</strong> <a href="https://elveguiden.no/en/elv/surna">Surnakortet</a> via Elveguiden (mandatory). <strong>Total day cost:</strong> ~NOK 600–800 on most beats. See all beats: <a href="https://elveguiden.no/en/elv/surna">elveguiden.no/surna</a></p>
+  <div id="minimap-surna" class="river-minimap"></div>
+  <div class="map-print-note">Interactive map available in the web version of this guide.</div>
 </div>
 
 <!-- ════════════════════════ 5. COMPARISON TABLE ════════════════════════ -->
@@ -1253,6 +1402,498 @@
   <div class="box-title">Disclaimer</div>
   This guide is for informational purposes. Regulations change annually. Always verify current-year rules with official Norwegian sources before fishing. Prices are approximate and based on 2025 data.
 </div>
+
+<!-- ════════════════════════ 11. INTERACTIVE MAPS ════════════════════════ -->
+<div class="page-break"></div>
+<div id="explore-maps">
+<h2 class="section-title">11. Interactive River Maps</h2>
+<p class="section-subtitle">Explore each river with toggleable GIS layers — topo, rivers, protected areas, nature types, and more</p>
+
+<div class="box box-blue">
+  <div class="box-title">How to Use These Maps</div>
+  Use the <strong>layer control</strong> (top-right corner) to toggle overlays on and off. Click markers for beat info, prices, and links. Zoom in for detail — WMS layers render at all scales. Base maps from Kartverket; overlays from NVE, Miljodirektoratet, NIBIO, and Artsdatabanken.
+</div>
+
+<div class="map-legend">
+  <div class="map-legend-item"><span class="map-legend-dot" style="background:#15803d;"></span> Season pass beat</div>
+  <div class="map-legend-item"><span class="map-legend-dot" style="background:#0369a1;"></span> Day ticket beat</div>
+  <div class="map-legend-item"><span class="map-legend-dot" style="background:#b45309;"></span> Campsite</div>
+  <div class="map-legend-item"><span class="map-legend-dot" style="background:#7c3aed;"></span> Premium / limited beat</div>
+</div>
+
+<div class="map-section-card">
+  <h3>Nidelva</h3>
+  <p class="map-subtitle">Urban salmon river through Trondheim — 8 km from Leirfoss to fjord</p>
+  <div id="map-nidelva" class="river-map-full"></div>
+</div>
+
+<div class="map-section-card">
+  <h3>Stjordalselva</h3>
+  <p class="map-subtitle">Top 10 most productive — ~70 km, 13 beats, best for first-timers</p>
+  <div id="map-stjordalselva" class="river-map-full"></div>
+</div>
+
+<div class="map-section-card">
+  <h3>Gaula</h3>
+  <p class="map-subtitle">World-class, completely undammed — 200+ km, fish over 40 lbs regularly</p>
+  <div id="map-gaula" class="river-map-full"></div>
+</div>
+
+<div class="map-section-card">
+  <h3>Orkla</h3>
+  <p class="map-subtitle">Most beat options — 88 km, 36 beats, many day tickets available online</p>
+  <div id="map-orkla" class="river-map-full"></div>
+</div>
+
+<div class="map-section-card">
+  <h3>Verdalselva</h3>
+  <p class="map-subtitle">Best season pass value — 26 open-access zones across ~25 km</p>
+  <div id="map-verdalselva" class="river-map-full"></div>
+</div>
+
+<div class="map-section-card">
+  <h3>Namsen</h3>
+  <p class="map-subtitle">"Queen of Rivers" — famous for 50+ lb salmon, surrounded by 3 national parks</p>
+  <div id="map-namsen" class="river-map-full"></div>
+</div>
+
+<div class="map-section-card">
+  <h3>Surna</h3>
+  <p class="map-subtitle">90+ years of salmon tourism — 78 km, 18 beats, tighter stock management</p>
+  <div id="map-surna" class="river-map-full"></div>
+</div>
+</div>
+
+<div class="map-print-note">Section 11 contains interactive maps. View the web version for full functionality.</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ── Base tile layers (Kartverket WMTS) ──
+  var topoBase = L.tileLayer(
+    'https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png',
+    { attribution: '&copy; <a href="https://kartverket.no">Kartverket</a>', maxZoom: 18 }
+  );
+
+  var grayBase = L.tileLayer(
+    'https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png',
+    { attribution: '&copy; <a href="https://kartverket.no">Kartverket</a>', maxZoom: 18 }
+  );
+
+  // ── WMS overlay factory ──
+  function wmsOverlay(url, layers, opts) {
+    return L.tileLayer.wms(url, Object.assign({
+      layers: layers,
+      format: 'image/png',
+      transparent: true,
+      version: '1.1.1',
+      opacity: 0.6
+    }, opts || {}));
+  }
+
+  // ── Marker icon factories ──
+  function makeIcon(color, label) {
+    return L.divIcon({
+      className: 'custom-marker',
+      html: '<div style="background:' + color + ';width:24px;height:24px;border-radius:50%;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;">' + (label || '') + '</div>',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+      popupAnchor: [0, -14]
+    });
+  }
+
+  var icons = {
+    season: makeIcon('#15803d', '$'),
+    day: makeIcon('#0369a1', ''),
+    camp: makeIcon('#b45309', '\u26fa'),
+    premium: makeIcon('#7c3aed', '\u2605')
+  };
+
+  // ── Popup builder ──
+  function popup(name, type, details) {
+    var typeClass = { season: 'popup-type-season', day: 'popup-type-day', camp: 'popup-type-camp', premium: 'popup-type-premium' };
+    var typeLabel = { season: 'Season Pass', day: 'Day Ticket', camp: 'Campsite', premium: 'Premium / Limited' };
+    var html = '<div class="popup-title">' + name + '</div>';
+    html += '<span class="popup-type ' + (typeClass[type] || '') + '">' + (typeLabel[type] || type) + '</span>';
+    if (details) {
+      for (var i = 0; i < details.length; i++) {
+        if (details[i].link) {
+          html += '<div class="popup-detail"><a class="popup-link" href="' + details[i].link + '" target="_blank">' + details[i].text + '</a></div>';
+        } else {
+          html += '<div class="popup-detail">' + details[i].text + '</div>';
+        }
+      }
+    }
+    return html;
+  }
+
+  // ── River data ──
+  var rivers = {
+    nidelva: {
+      center: [63.43, 10.40],
+      zoom: 14,
+      miniZoom: 13,
+      beats: [
+        { lat: 63.4275, lng: 10.3985, type: 'season', name: 'Vald 13 "Bykortet"', info: [
+          { text: 'Season: NOK 1,500 | Day: NOK 150' },
+          { text: 'Central Trondheim — easiest access' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no/laksefiske/51039384e4b004f5b8b0ff21' }
+        ]},
+        { lat: 63.4190, lng: 10.3890, type: 'day', name: 'Vald 14 Selsbakkhogda', info: [
+          { text: 'Day tickets on inatur.no' },
+          { text: 'elveguiden.no/nidelva', link: 'https://elveguiden.no/en/elv/nidelva-i-trondheim' }
+        ]},
+        { lat: 63.4220, lng: 10.3820, type: 'day', name: 'Vald 15 Tempe', info: [
+          { text: 'Day tickets on inatur.no' },
+          { text: 'elveguiden.no/nidelva', link: 'https://elveguiden.no/en/elv/nidelva-i-trondheim' }
+        ]},
+        { lat: 63.4380, lng: 10.4310, type: 'day', name: 'Vald 2 Stryket', info: [
+          { text: 'Day tickets on inatur.no' }
+        ]},
+        { lat: 63.4310, lng: 10.4110, type: 'camp', name: 'Flakk Camping', info: [
+          { text: '11 km from city, cabins from NOK 650' }
+        ]}
+      ]
+    },
+    stjordalselva: {
+      center: [63.47, 11.10],
+      zoom: 11,
+      miniZoom: 11,
+      beats: [
+        { lat: 63.4700, lng: 11.0500, type: 'season', name: 'Stjordal JFF', info: [
+          { text: 'Season: NOK 6,000 (NJFF) / NOK 8,500 (foreign)' },
+          { text: '~40 beats across 20-30 km' },
+          { text: 'On sale May 15 at 14:00 — 250 cards' },
+          { text: 'Buy on elveguiden.no', link: 'https://elveguiden.no/no/vald/stjordal-jff' }
+        ]},
+        { lat: 63.4870, lng: 11.2200, type: 'premium', name: 'Hembre Gard', info: [
+          { text: 'Premium — 6-8 rods/week' },
+          { text: 'hembregard.no', link: 'https://www.hembregard.no/english' }
+        ]},
+        { lat: 63.4650, lng: 11.1500, type: 'camp', name: 'Flora / Sona Camping', info: [
+          { text: 'Beat + accommodation, licences on-site' },
+          { text: 'Tel: +47 90752144' }
+        ]},
+        { lat: 63.4550, lng: 11.0800, type: 'camp', name: 'Midtkil Camping', info: [
+          { text: '22 cabins, fishing licence sales' },
+          { text: 'Cabins from NOK 400' }
+        ]}
+      ]
+    },
+    gaula: {
+      center: [63.05, 10.25],
+      zoom: 10,
+      miniZoom: 10,
+      beats: [
+        { lat: 63.2870, lng: 10.2800, type: 'season', name: 'Melhus JFF — Lena', info: [
+          { text: 'Season: NOK 2,700 (non-member) | Day: NOK 400' },
+          { text: 'Best at flows \u226470 m\u00b3/s' },
+          { text: 'Vipps #518979, Roger Lund +47 928 07 177' }
+        ]},
+        { lat: 63.2750, lng: 10.2700, type: 'season', name: 'Melhus JFF — Prestgarden-Bagoya', info: [
+          { text: 'Season: NOK 3,000 (non-member) | Day: NOK 425' },
+          { text: 'Best at 80-300 m\u00b3/s' }
+        ]},
+        { lat: 63.0330, lng: 10.2900, type: 'season', name: 'Storen JFF + Sokna', info: [
+          { text: 'Season: NOK 5,500 | Day: NOK 450' },
+          { text: '~10 km mid-Gaula + 4 km Sokna (12 pools)' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no/laksefiske/58c82a8fe4b08bd4fa3f60b6' }
+        ]},
+        { lat: 63.1900, lng: 10.2600, type: 'day', name: 'Borten/Losen Fiskesameie', info: [
+          { text: '~2 km, both banks, ~NOK 450/day' },
+          { text: 'Gudbrand: +47 90549412' }
+        ]},
+        { lat: 63.1200, lng: 10.2800, type: 'day', name: 'Aune Vald', info: [
+          { text: '3.3 km in 5 zones, max 20 fishers/day' },
+          { text: 'Ole Roger Aune: +47 93210212' }
+        ]},
+        { lat: 63.0350, lng: 10.3050, type: 'camp', name: 'Storen Camping', info: [
+          { text: 'Directly on Gaula, 35 caravan + 10 tent + 5 cabins' },
+          { text: 'Licences on-site, NOK 100-250 (tent)' }
+        ]}
+      ]
+    },
+    orkla: {
+      center: [63.08, 9.85],
+      zoom: 10,
+      miniZoom: 10,
+      beats: [
+        { lat: 63.1200, lng: 9.7200, type: 'season', name: 'Sone 2 — Prestegaardsvaldet', info: [
+          { text: 'Season: NOK 3,000 | Day: NOK 350 | 1.8 km' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no' }
+        ]},
+        { lat: 63.1050, lng: 9.7500, type: 'season', name: 'Sone 3/4 — Holstadholen/Ree', info: [
+          { text: 'Season: NOK 3,000 | Day: NOK 350 | ~1.8 km' }
+        ]},
+        { lat: 63.0900, lng: 9.7800, type: 'season', name: 'Sone 5 — Ostre paa Aa', info: [
+          { text: 'Season: NOK 3,000 | Day: NOK 350 | ~0.8 km' }
+        ]},
+        { lat: 63.0800, lng: 9.8000, type: 'season', name: 'Sone 6 — Jordet', info: [
+          { text: 'Season: NOK 4,500 | Day: NOK 450 | ~0.5 km' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no/laksefiske/5cf103d719c70c0003ee5c98' }
+        ]},
+        { lat: 63.1350, lng: 9.6800, type: 'season', name: 'Talleras/Asboll', info: [
+          { text: 'Season: NOK 3,000 | Day: NOK 350 | ~0.45 km' }
+        ]},
+        { lat: 63.0700, lng: 9.8200, type: 'day', name: 'Berbu', info: [
+          { text: '150m, only 2 day tickets/day' },
+          { text: 'Fishing cabin NOK 400/night' },
+          { text: 'elveguiden.no', link: 'https://elveguiden.no/en/vald/berbu' }
+        ]},
+        { lat: 63.0500, lng: 9.8500, type: 'day', name: 'Eggan Vald', info: [
+          { text: '1,400m, day tickets on Elveguiden' }
+        ]},
+        { lat: 63.0350, lng: 9.8700, type: 'day', name: 'Lo Laksefiske', info: [
+          { text: '2,000m, day tickets on Elveguiden' }
+        ]},
+        { lat: 63.1750, lng: 9.6600, type: 'camp', name: 'Orkla Camping', info: [
+          { text: 'Modern cabins, 10 min from Orkanger' },
+          { text: 'Cabins from NOK 500' }
+        ]}
+      ]
+    },
+    verdalselva: {
+      center: [63.79, 11.50],
+      zoom: 11,
+      miniZoom: 11,
+      beats: [
+        { lat: 63.7950, lng: 11.4800, type: 'season', name: 'VJFF — 26 Zones', info: [
+          { text: 'Season: NOK 3,000 (non-member) | Day: NOK 450' },
+          { text: '26 zones across ~25 km — best value per krone' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no/laksefiske/50fc3719e4b0360f5f378aaf' }
+        ]},
+        { lat: 63.7800, lng: 11.5500, type: 'day', name: 'Ekle', info: [
+          { text: '2,000m, day tickets on Elveguiden' },
+          { text: 'elveguiden.no', link: 'https://elveguiden.no/en/elv/verdalselva' }
+        ]},
+        { lat: 63.7700, lng: 11.5200, type: 'premium', name: 'Austnes Salmon Lodge', info: [
+          { text: 'Exclusive — 6-8 rods/week, 6,000m' },
+          { text: 'austneslaks.no', link: 'https://austneslaks.no/austens-the-salmon-lodge/?lang=en' }
+        ]},
+        { lat: 63.7850, lng: 11.4200, type: 'day', name: 'Vaerdalsbruket', info: [
+          { text: '4 private zones, 2-3 rods/day' },
+          { text: 'verdalsbruket.no', link: 'https://verdalsbruket.no/en/fiske/laksefiske/' }
+        ]},
+        { lat: 63.7900, lng: 11.4600, type: 'camp', name: 'Stiklestad Camping', info: [
+          { text: 'Sells permits for own 1,800m stretch' },
+          { text: 'Log cabins from NOK 400, year-round' }
+        ]},
+        { lat: 63.7950, lng: 11.5100, type: 'camp', name: 'Verdalselva Fishing Camp', info: [
+          { text: '10 cabins right on the river' },
+          { text: '"First cast a few metres from bed"' }
+        ]}
+      ]
+    },
+    namsen: {
+      center: [64.46, 12.50],
+      zoom: 10,
+      miniZoom: 9,
+      beats: [
+        { lat: 64.4700, lng: 11.5000, type: 'season', name: 'Nedre Namsen', info: [
+          { text: 'Season: NOK 500 (land) / 600 (boat) | Day: NOK 200' },
+          { text: 'Near Namsos — cheapest season pass' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no/laksefiske/53983d8ae4b067e5bd9072c5' }
+        ]},
+        { lat: 64.4500, lng: 12.3200, type: 'season', name: 'Seter-Namsen', info: [
+          { text: 'Season: NOK 1,200 | Day: NOK 250' },
+          { text: '~5 km, upper Namsen (Grong). Jul 15 - Sep 15' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no/laksefiske/53984826e4b06c3427961c98' }
+        ]},
+        { lat: 64.5000, lng: 12.0000, type: 'premium', name: 'Fiskumfoss', info: [
+          { text: '~900m below iconic 34m waterfall' },
+          { text: 'One of Norway\'s most famous beats' },
+          { text: 'Stig Magne Fiskum: +47 91364822' }
+        ]},
+        { lat: 64.4600, lng: 12.7000, type: 'season', name: 'Bjora (Overhalla JFF)', info: [
+          { text: 'Season: NOK 2,000 | Day: NOK 450' },
+          { text: '16 km tributary, sea trout + salmon' },
+          { text: 'Buy on inatur.no', link: 'https://www.inatur.no/laksefiske/6620cefef3d3246b94b0d8c1' }
+        ]},
+        { lat: 64.4850, lng: 11.9500, type: 'camp', name: 'Harran Camping', info: [
+          { text: '21 cabins, 57 pitches' },
+          { text: 'Tent+car ~NOK 100, cabins NOK 300-900' }
+        ]},
+        { lat: 64.4650, lng: 11.6000, type: 'camp', name: 'Namsen Fishing Camp', info: [
+          { text: 'By the Namsen, 20 km east of Namsos' },
+          { text: 'Cabins, tent, caravan/camper' }
+        ]}
+      ]
+    },
+    surna: {
+      center: [62.97, 8.70],
+      zoom: 11,
+      miniZoom: 11,
+      beats: [
+        { lat: 62.9750, lng: 8.7200, type: 'season', name: 'Skei (Zone 04)', info: [
+          { text: 'Season: NOK 3,500 (half: 2,000) | Day: NOK 400' },
+          { text: '2.5 km, both banks, near Surnadal centre' },
+          { text: 'elveguiden.no', link: 'https://elveguiden.no/no/vald/04-skeiomegn-fiskelag' }
+        ]},
+        { lat: 62.9600, lng: 8.6800, type: 'season', name: 'Krangnes/Sogge (Zone 08)', info: [
+          { text: 'Season: NOK 3,900 (half: 2,200) | Day: NOK 450' },
+          { text: 'Excellent fly fishing, 3 shelters' },
+          { text: 'elveguiden.no', link: 'https://elveguiden.no/no/vald/08-krangnessogge' }
+        ]},
+        { lat: 62.9500, lng: 8.6500, type: 'day', name: 'Honnstad/Mogstad (Zone 09)', info: [
+          { text: '15 landowners, ~3 km in 5 zones' },
+          { text: 'Day, 3-day, and weekly cards' },
+          { text: 'honnstad-mogstad.no', link: 'http://www.honnstad-mogstad.no' }
+        ]},
+        { lat: 62.9900, lng: 8.7800, type: 'day', name: 'Zone 01 — Vasseng/Saeter/Sylte', info: [
+          { text: '3.9 km, cheapest on Surna at NOK 150/day' },
+          { text: 'Ingebrigt Bolme: +47 412 05 363' }
+        ]},
+        { lat: 62.9700, lng: 8.7100, type: 'camp', name: 'Surnadal Camping', info: [
+          { text: 'On the river, 500m from town' },
+          { text: '21 cabins, 75 pitches, fishing card sales' }
+        ]}
+      ]
+    }
+  };
+
+  // ── Shared map initializer ──
+  function initRiverMap(elementId, riverKey, isMini) {
+    var el = document.getElementById(elementId);
+    if (!el) return null;
+
+    var r = rivers[riverKey];
+    var zoom = isMini ? r.miniZoom : r.zoom;
+
+    var topo = L.tileLayer(
+      'https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png',
+      { attribution: '&copy; <a href="https://kartverket.no">Kartverket</a>', maxZoom: 18 }
+    );
+
+    var gray = L.tileLayer(
+      'https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png',
+      { attribution: '&copy; <a href="https://kartverket.no">Kartverket</a>', maxZoom: 18 }
+    );
+
+    var map = L.map(el, {
+      center: r.center,
+      zoom: zoom,
+      layers: [topo],
+      scrollWheelZoom: !isMini
+    });
+
+    // Add beat markers
+    var markerGroup = L.layerGroup();
+    for (var i = 0; i < r.beats.length; i++) {
+      var b = r.beats[i];
+      var icon = icons[b.type] || icons.day;
+      L.marker([b.lat, b.lng], { icon: icon })
+        .bindPopup(popup(b.name, b.type, b.info), { maxWidth: 260 })
+        .addTo(markerGroup);
+    }
+    markerGroup.addTo(map);
+
+    if (isMini) {
+      // Mini map: simple layer control
+      L.control.layers(
+        { 'Topo': topo, 'Grayscale': gray },
+        { 'Beats & Campsites': markerGroup },
+        { collapsed: true, position: 'topright' }
+      ).addTo(map);
+    } else {
+      // Full map: WMS overlays
+      var riverWms = wmsOverlay(
+        'https://nve.geodataonline.no/arcgis/services/Elvenett1/MapServer/WMSServer',
+        '2', { opacity: 0.7 }
+      );
+
+      var protectedAreas = wmsOverlay(
+        'https://kart.miljodirektoratet.no/arcgis/services/vern/mapserver/WMSServer',
+        'naturvern_klasser_omrade'
+      );
+
+      var natureTypes = wmsOverlay(
+        'https://kart.miljodirektoratet.no/arcgis/services/naturtyper_nin/MapServer/WMSServer',
+        'naturtyper_nin_alle'
+      );
+
+      var bioclimatic = wmsOverlay(
+        'https://kart.artsdatabanken.no/wms/lkm.aspx',
+        'soner2017'
+      );
+
+      var vegetation = wmsOverlay(
+        'https://wms.nibio.no/cgi-bin/vegetasjon',
+        'Vegetasjonstypar'
+      );
+
+      var propertyBounds = wmsOverlay(
+        'https://wms.geonorge.no/skwms1/wms.matrikkel',
+        'Eiendomsgrense'
+      );
+
+      // Default on: river network + protected areas
+      riverWms.addTo(map);
+      protectedAreas.addTo(map);
+
+      L.control.layers(
+        { 'Topo': topo, 'Grayscale': gray },
+        {
+          'Beats & Campsites': markerGroup,
+          'River Network (NVE)': riverWms,
+          'Protected Areas': protectedAreas,
+          'Nature Types (NiN)': natureTypes,
+          'Bioclimatic Zones': bioclimatic,
+          'Vegetation Types': vegetation,
+          'Property Boundaries': propertyBounds
+        },
+        { collapsed: false, position: 'topright' }
+      ).addTo(map);
+    }
+
+    return map;
+  }
+
+  // ── Initialize all maps on DOM ready ──
+  function initAllMaps() {
+    var riverKeys = ['nidelva', 'stjordalselva', 'gaula', 'orkla', 'verdalselva', 'namsen', 'surna'];
+
+    for (var i = 0; i < riverKeys.length; i++) {
+      var key = riverKeys[i];
+      // Mini maps in river cards
+      initRiverMap('minimap-' + key, key, true);
+      // Full maps in Section 11
+      initRiverMap('map-' + key, key, false);
+    }
+  }
+
+  // Use IntersectionObserver for lazy-loading full maps
+  if ('IntersectionObserver' in window) {
+    var fullMapIds = ['map-nidelva', 'map-stjordalselva', 'map-gaula', 'map-orkla', 'map-verdalselva', 'map-namsen', 'map-surna'];
+    var miniMapIds = ['minimap-nidelva', 'minimap-stjordalselva', 'minimap-gaula', 'minimap-orkla', 'minimap-verdalselva', 'minimap-namsen', 'minimap-surna'];
+    var riverKeys = ['nidelva', 'stjordalselva', 'gaula', 'orkla', 'verdalselva', 'namsen', 'surna'];
+    var initialized = {};
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !initialized[entry.target.id]) {
+          initialized[entry.target.id] = true;
+          var id = entry.target.id;
+          var isMini = id.indexOf('minimap-') === 0;
+          var key = isMini ? id.replace('minimap-', '') : id.replace('map-', '');
+          initRiverMap(id, key, isMini);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '200px' });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      miniMapIds.concat(fullMapIds).forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    });
+  } else {
+    // Fallback for old browsers
+    document.addEventListener('DOMContentLoaded', initAllMaps);
+  }
+})();
+</script>
 
 </body>
 </html>
